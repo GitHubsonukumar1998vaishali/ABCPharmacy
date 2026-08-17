@@ -1,0 +1,144 @@
+@{
+    ViewData["Title"] = "ABC Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- ===== MEDICINES SECTION ===== -->
+<div id="section-medicines" class="spa-section">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Medicine List</h2>
+        <button class="btn btn-success" onclick="showSection('add-medicine')">+ Add Medicine</button>
+    </div>
+
+    <div class="mb-3 d-flex gap-2">
+        <input type="text" id="searchInput" class="form-control w-25" placeholder="Search by medicine name..."
+               oninput="loadMedicines()" onkeydown="if(event.key==='Escape') clearSearch()" />
+        <button class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+    </div>
+
+    <div class="mb-2">
+        <span class="badge bg-danger me-2">Red = Expiring within 30 days</span>
+        <span class="badge bg-warning text-dark">Yellow = Quantity less than 10</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Expiry Date</th>
+                    <th>Quantity</th>
+                    <th>Price (₹)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="medicineBody">
+                <tr><td colspan="7" class="text-center">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== ADD MEDICINE SECTION ===== -->
+<div id="section-add-medicine" class="spa-section d-none">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">Add New Medicine</h2>
+            <div id="addAlertBox" class="d-none"></div>
+            <form id="addMedicineForm">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Enter medicine name" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Notes</label>
+                    <textarea id="notes" class="form-control" rows="2" placeholder="Optional notes"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Expiry Date <span class="text-danger">*</span></label>
+                    <input type="date" id="expiryDate" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Quantity <span class="text-danger">*</span></label>
+                    <input type="number" id="quantity" class="form-control" min="0" placeholder="Enter quantity" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Price (₹) <span class="text-danger">*</span></label>
+                    <input type="number" id="price" class="form-control" step="0.01" min="0" placeholder="0.00" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Brand <span class="text-danger">*</span></label>
+                    <input type="text" id="brand" class="form-control" placeholder="Enter brand name" required />
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">Save Medicine</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSection('medicines')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SALES SECTION ===== -->
+<div id="section-sales" class="spa-section d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Sales Records</h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#saleModal">+ Record Sale</button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Medicine Name</th>
+                    <th>Quantity Sold</th>
+                    <th>Price at Sale (₹)</th>
+                    <th>Total (₹)</th>
+                    <th>Sale Date</th>
+                </tr>
+            </thead>
+            <tbody id="salesBody">
+                <tr><td colspan="6" class="text-center">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== RECORD SALE MODAL ===== -->
+<div class="modal fade" id="saleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Record a Sale</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="saleAlertBox" class="d-none"></div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Select Medicine <span class="text-danger">*</span></label>
+                    <select id="salesMedicineId" class="form-select">
+                        <option value="">-- Select Medicine --</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Quantity Sold <span class="text-danger">*</span></label>
+                    <input type="number" id="salesQuantity" class="form-control" min="1" placeholder="Enter quantity" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="recordSale()">Confirm Sale</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/app.js"></script>
+    <script>
+        showSection('medicines');
+    </script>
+}

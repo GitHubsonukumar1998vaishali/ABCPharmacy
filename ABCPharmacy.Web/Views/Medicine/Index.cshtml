@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Medicines";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Medicine List</h2>
+    <a asp-controller="Medicine" asp-action="Add" class="btn btn-success">+ Add Medicine</a>
+</div>
+
+<div class="mb-3 d-flex gap-2">
+    <input type="text" id="searchInput" class="form-control w-25" placeholder="Search by medicine name..."
+           oninput="loadMedicines()" onkeydown="if(event.key==='Escape') clearSearch()" />
+    <button class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+</div>
+
+<div class="mb-2">
+    <span class="badge bg-danger me-2">Red = Expiring within 30 days</span>
+    <span class="badge bg-warning text-dark">Yellow = Quantity less than 10</span>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover" id="medicineTable">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Brand</th>
+                <th>Expiry Date</th>
+                <th>Quantity</th>
+                <th>Price (₹)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="medicineBody">
+            <tr><td colspan="7" class="text-center">Loading...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/js/medicine.js"></script>
+    <script>
+        loadMedicines();
+    </script>
+}
